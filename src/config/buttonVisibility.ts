@@ -11,7 +11,7 @@ import { TabType } from '../types/tab';
 // Nút Chuyển đổi ngôn ngữ VI / EN (Header)
 export const SHOW_LANGUAGE_BUTTON: boolean = true;
 
-// Nút Thống kê lượt truy cập (Header)
+// Nút Thống kê lượt truy cập (Footer)
 export const SHOW_VISITOR_STATS_BUTTON: boolean = true;
 
 // Công tắc tổng nút Ẩn/Hiện Card (Header) (đặt false sẽ ẩn ở TẤT CẢ các Tab)

@@ -257,8 +257,8 @@ export const BrainTrainingTab: React.FC<BrainTrainingTabProps> = ({
                 </div>
                 <div className="text-[10px] sm:text-[11px] font-semibold text-slate-200/95 leading-snug mt-0.5">
                   {tr(
-                    "GHÉP SỐ VÀO Ô TRỐNG TẠO PHÉP TÍNH ĐÚNG · NHIỀU CẤP ĐỘ",
-                    "PLACE NUMBERS TO SOLVE INTERLOCKING EQUATIONS · MULTI-LEVEL"
+                    "GHÉP SỐ VÀO Ô TRỐNG TẠO PHÉP TÍNH ĐÚNG",
+                    "PLACE NUMBERS TO SOLVE INTERLOCKING EQUATIONS"
                   )}
                 </div>
               </div>

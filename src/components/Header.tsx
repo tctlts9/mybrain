@@ -4,11 +4,9 @@ import { Brain, Compass, Zap, Eye } from 'lucide-react';
 import { useLanguage } from '../context/Translations';
 import {
   SHOW_LANGUAGE_BUTTON,
-  SHOW_VISITOR_STATS_BUTTON,
   isCardVisibilityButtonVisible,
 } from '../config/buttonVisibility';
 import { isTabVisible } from '../config/pageVisibility';
-import { VisitorStatsButton } from './VisitorStatsButton';
 
 interface HeaderProps {
   activeTab: TabType | null;
@@ -118,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </nav>
 
-          {/* Right Action: Active Tab Badge (Thể hiện trên header), Visitor Stats & Clean Language Toggle */}
+          {/* Right Action: Active Tab Badge (Thể hiện trên header) & Clean Language Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             {/* Active Tab Badge (Ẩn trên Web và Tablet vì đã có menu ở giữa) */}
             {activeTab && (
@@ -160,9 +158,6 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               </button>
             )}
-
-            {/* Visitor Stats Popover Button */}
-            {SHOW_VISITOR_STATS_BUTTON && <VisitorStatsButton />}
 
             {/* Language Toggle (VI / EN) */}
             {SHOW_LANGUAGE_BUTTON && (

@@ -1081,6 +1081,7 @@ export const BRAIN_TRAINING_PHRASE_TRANSLATIONS: Record<string, PhraseTranslatio
   "Tiếp tục": { vi: "Tiếp tục", en: "Resume" },
   "Tiếp tục chơi": { vi: "Tiếp tục chơi", en: "Resume Game" },
   "Toán ô chữ rèn luyện tư duy logic & tính nhẩm nhanh": { vi: "Toán ô chữ rèn luyện tư duy logic & tính nhẩm nhanh", en: "Arithmetic crossword for logical deduction & mental calculation" },
+  "Top 3 thành tích nhanh nhất theo từng cấp độ Cross Math": { vi: "Top 3 thành tích nhanh nhất theo từng cấp độ Cross Math", en: "Top 3 fastest completion records per Cross Math level" },
   "Trò chơi đang tạm dừng": { vi: "Trò chơi đang tạm dừng", en: "Game Paused" },
   "Ván mới": { vi: "Ván mới", en: "New Puzzle" },
   "Xem hướng dẫn Cross Math": { vi: "Xem hướng dẫn Cross Math", en: "View Cross Math Guide" },

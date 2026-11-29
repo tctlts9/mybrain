@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { Youtube, Mail, Coffee } from 'lucide-react';
 import { useLanguage } from '../context/Translations';
 import { BuyCoffeeModal } from './common/BuyCoffeeModal';
+import { VisitorStatsButton } from './VisitorStatsButton';
 import {
   SHOW_BUY_COFFEE_BUTTON,
   SHOW_YOUTUBE_BUTTON,
   SHOW_EMAIL_BUTTON,
+  SHOW_VISITOR_STATS_BUTTON,
 } from '../config/buttonVisibility';
 
 interface FooterProps {
@@ -38,8 +40,10 @@ export const Footer: React.FC<FooterProps> = ({
             </span>
           </div>
 
-          {/* Action Buttons: Youtube, Email, Buy Coffee */}
+          {/* Action Buttons: Visitor Stats, Youtube, Email, Buy Coffee */}
           <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
+            {SHOW_VISITOR_STATS_BUTTON && <VisitorStatsButton placement="top" />}
+
             {SHOW_YOUTUBE_BUTTON && (
               <a
                 href="https://youtube.com"

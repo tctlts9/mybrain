@@ -1,5 +1,11 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Calendar, Globe } from 'lucide-react';
+import React, {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useCallback,
+} from 'react';
+import { Calendar, Globe, X } from 'lucide-react';
 import { useLanguage } from '../context/Translations';
 
 interface VisitorStats {
@@ -28,11 +34,19 @@ function getOrCreateSessionId(): string {
   }
 }
 
-export const VisitorStatsButton: React.FC = () => {
+interface VisitorStatsButtonProps {
+  placement?: 'top' | 'bottom';
+}
+
+export const VisitorStatsButton: React.FC<VisitorStatsButtonProps> = ({
+  placement = 'top',
+}) => {
   const { tr } = useLanguage();
   const [stats, setStats] = useState<VisitorStats | null>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [popoverLeftOffset, setPopoverLeftOffset] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const popoverRef = useRef<HTMLDivElement | null>(null);
   const closeTimeoutRef = useRef<number | null>(null);
   const sessionIdRef = useRef<string>('');
 
@@ -117,10 +131,32 @@ export const VisitorStatsButton: React.FC = () => {
     };
   }, [sendHeartbeat]);
 
+  // Clamp popover horizontally inside viewport on mobile & desktop so it never clips
+  const updatePopoverPosition = useCallback(() => {
+    if (!containerRef.current || !popoverRef.current) return;
+    const containerRect = containerRef.current.getBoundingClientRect();
+    const popoverWidth = popoverRef.current.offsetWidth || 264;
+    const margin = 12;
+    const maxLeft = Math.max(margin, window.innerWidth - margin - popoverWidth);
+    // Prefer aligning right edge with button on wider screens, clamped cleanly inside viewport
+    const desiredScreenLeft = Math.max(
+      margin,
+      Math.min(containerRect.right - popoverWidth, maxLeft)
+    );
+    setPopoverLeftOffset(desiredScreenLeft - containerRect.left);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    updatePopoverPosition();
+    window.addEventListener('resize', updatePopoverPosition);
+    return () => window.removeEventListener('resize', updatePopoverPosition);
+  }, [isOpen, updatePopoverPosition]);
+
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleClickOutside = (e: MouseEvent) => {
+    const handleClickOutside = (e: MouseEvent | TouchEvent) => {
       if (
         containerRef.current &&
         !containerRef.current.contains(e.target as Node)
@@ -136,9 +172,11 @@ export const VisitorStatsButton: React.FC = () => {
     };
 
     document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen]);
@@ -152,26 +190,35 @@ export const VisitorStatsButton: React.FC = () => {
   }, []);
 
   const handleMouseEnter = () => {
-    if (closeTimeoutRef.current !== null) {
-      window.clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = null;
+    if (window.matchMedia('(hover: hover)').matches) {
+      if (closeTimeoutRef.current !== null) {
+        window.clearTimeout(closeTimeoutRef.current);
+        closeTimeoutRef.current = null;
+      }
+      setIsOpen(true);
     }
-    setIsOpen(true);
   };
 
   const handleMouseLeave = () => {
-    if (closeTimeoutRef.current !== null) {
-      window.clearTimeout(closeTimeoutRef.current);
+    if (window.matchMedia('(hover: hover)').matches) {
+      if (closeTimeoutRef.current !== null) {
+        window.clearTimeout(closeTimeoutRef.current);
+      }
+      closeTimeoutRef.current = window.setTimeout(() => {
+        setIsOpen(false);
+      }, 150);
     }
-    closeTimeoutRef.current = window.setTimeout(() => {
-      setIsOpen(false);
-    }, 150);
   };
 
   const formatNumber = (value?: number) => {
     if (typeof value !== 'number') return '—';
     return value.toLocaleString('en-US');
   };
+
+  const verticalPlacementClass =
+    placement === 'top'
+      ? 'bottom-full mb-2.5 slide-in-from-bottom-1'
+      : 'top-full mt-2.5 slide-in-from-top-1';
 
   return (
     <div
@@ -186,11 +233,10 @@ export const VisitorStatsButton: React.FC = () => {
         aria-expanded={isOpen}
         aria-haspopup="true"
         aria-label={tr('Thống kê lượt truy cập')}
-        title={tr('Thống kê lượt truy cập')}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer shadow-sm active:scale-95 whitespace-nowrap shrink-0 ${
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer shadow-sm active:scale-95 whitespace-nowrap shrink-0 ${
           isOpen
             ? 'bg-slate-800 border-emerald-500/60 text-white'
-            : 'bg-slate-900 hover:bg-slate-800 border-slate-800 hover:border-emerald-500/45 text-slate-200'
+            : 'bg-slate-900 hover:bg-slate-800 border-slate-800 hover:border-emerald-500/45 text-slate-300 hover:text-white'
         }`}
       >
         <span
@@ -200,22 +246,32 @@ export const VisitorStatsButton: React.FC = () => {
         <span className="font-mono tabular-nums font-bold text-white">
           {formatNumber(stats?.onlineCount)}
         </span>
-        <span className="hidden lg:inline text-slate-500" aria-hidden="true">
+        <span className="text-slate-500" aria-hidden="true">
           •
         </span>
-        <span className="hidden lg:inline text-slate-300">
-          {tr('Thống kê')}
-        </span>
+        <span className="text-slate-200">{tr('Thống kê')}</span>
       </button>
 
       {isOpen && (
         <div
+          ref={popoverRef}
           role="dialog"
           aria-label={tr('Thống kê lượt truy cập')}
-          className="absolute right-0 top-full mt-2 w-64 sm:w-72 rounded-2xl bg-slate-950/95 backdrop-blur-xl border border-slate-800 shadow-2xl p-3.5 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+          style={{ left: `${popoverLeftOffset}px` }}
+          className={`absolute ${verticalPlacementClass} w-[264px] sm:w-72 max-w-[calc(100vw-24px)] rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-emerald-500/35 shadow-[0_14px_40px_rgba(0,0,0,0.75)] p-3.5 z-50 animate-in fade-in duration-150`}
         >
-          <div className="text-[11px] font-semibold text-slate-400 pb-2 mb-2.5 border-b border-slate-800/80">
-            {tr('Thống kê lượt truy cập')}
+          <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-slate-800">
+            <span className="text-xs font-bold text-white tracking-wide">
+              {tr('Thống kê lượt truy cập')}
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label={tr('Đóng')}
+              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer sm:hidden"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
 
           <div className="space-y-2.5 text-xs">

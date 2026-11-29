@@ -76,7 +76,7 @@ export const CROSS_MATH_DIFFICULTIES: CrossMathDifficultyMeta[] = [
   },
   {
     id: 'medium',
-    labelVi: 'Trung bình',
+    labelVi: 'TB',
     labelEn: 'Medium',
     descVi: 'Đủ +, −, ×, ÷ • Số 2–45 • 6 phép tính liên kết',
     descEn: 'All +, −, ×, ÷ • Numbers 2–45 • 6 linked equations',
@@ -115,7 +115,7 @@ export const CROSS_MATH_DIFFICULTIES: CrossMathDifficultyMeta[] = [
   },
   {
     id: 'master',
-    labelVi: 'Siêu trí tuệ',
+    labelVi: 'Siêu Trí tuệ',
     labelEn: 'Master',
     descVi: 'Lưới lớn phức tạp • Số tới 220 • 15 phép tính đỉnh cao',
     descEn: 'Complex dense grid • Up to 220 • 15 master equations',

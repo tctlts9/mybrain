@@ -938,7 +938,7 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
                 ) : (
                   <>
                     <Pause className="w-3.5 h-3.5 text-sky-300" />
-                    <span>{tr('Tạm dừng', 'Pause')}</span>
+                    <span>{tr('', '')}</span>
                   </>
                 )}
               </button>

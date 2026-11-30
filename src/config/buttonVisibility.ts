@@ -217,11 +217,11 @@ export const PAGE_BUTTON_VISIBILITY: {
   SchulteTablePage: { visualGuide: true, challenge: true, difficultLevelChallenge: true },
   SchulteTableChallengePage: { difficultLevelChallenge: true },
   CrossMathPage: { visualGuide: false },
-  SingleLinePage: { visualGuide: true },
-  FlowPage: { visualGuide: true },
-  NumberPuzzlePage: { visualGuide: true },
-  TangramPage: { visualGuide: true },
-  PolyominoSquarePage: { visualGuide: true },
+  SingleLinePage: { visualGuide: false },
+  FlowPage: { visualGuide: false },
+  NumberPuzzlePage: { visualGuide: false },
+  TangramPage: { visualGuide: false },
+  PolyominoSquarePage: { visualGuide: false },
 };
 
 export type VisualGuideButtonPageKey = {

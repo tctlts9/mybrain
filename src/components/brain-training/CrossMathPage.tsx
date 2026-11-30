@@ -1489,68 +1489,13 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
         </button>
 
         <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
-          {isVisualGuideButtonVisible('CrossMathPage') && (
-            <>
-              <button
-                type="button"
-                onClick={() => setIsGuideModalOpen(true)}
-                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 hover:border-cyan-400 text-cyan-300 hover:text-white text-[11px] sm:text-sm font-bold transition-all cursor-pointer active:scale-95 shadow-xs whitespace-nowrap shrink-0"
-                title={tr('Xem hướng dẫn Cross Math', 'View Cross Math Guide')}
-              >
-                <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400 shrink-0" />
-                <span>{tr('Hướng dẫn')}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => downloadGuidePdf('Guide.pdf')}
-                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 hover:from-cyan-500/25 hover:to-blue-500/25 border border-cyan-500/35 hover:border-cyan-400 text-cyan-300 hover:text-white text-[11px] sm:text-sm font-bold transition-all cursor-pointer active:scale-95 shadow-xs whitespace-nowrap shrink-0"
-                title={tr('Tải hướng dẫn định dạng PDF')}
-              >
-                <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400 shrink-0" />
-                <span>{tr('Download PDF')}</span>
-              </button>
-            </>
-          )}
-
           <button
             type="button"
             onClick={() => setIsHistoryModalOpen(true)}
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 hover:border-amber-400 text-amber-300 hover:text-white text-[11px] sm:text-sm font-bold transition-all cursor-pointer active:scale-95 shadow-xs whitespace-nowrap shrink-0"
           >
-            <History className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0" />
+            <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-yellow-300 shrink-0" />
             <span>{tr('Kỷ lục', 'Best')}</span>
-          </button>
-
-          <button
-            type="button"
-            disabled={status === 'running'}
-            onClick={() => {
-              if (status === 'completed') {
-                stopTimer();
-                accumulatedMsRef.current = 0;
-                segmentStartRef.current = null;
-                countedWrongEqsRef.current.clear();
-                setPuzzle(generateCrossMathPuzzle(difficulty));
-                setBoardState({ placements: {}, order: [] });
-                setSelectedTrayTileId(null);
-                setSelectedSlotKey(null);
-                setDragOverSlotKey(null);
-                setDragPayload(null);
-                setElapsedMs(0);
-                setHintsUsed(0);
-                setMistakes(0);
-                setIsNewRecord(false);
-                setStatus('running');
-                startTimerSegment();
-              } else {
-                ensureRunning();
-              }
-              if (isSoundOn) playSpeakerChime('correct');
-            }}
-            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-violet-500 via-purple-600 to-fuchsia-600 hover:from-violet-400 hover:to-fuchsia-500 text-white text-[11px] sm:text-sm font-bold transition-all cursor-pointer active:scale-95 shadow-md shadow-violet-500/25 disabled:opacity-55 disabled:cursor-default whitespace-nowrap shrink-0"
-          >
-            <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white shrink-0" />
-            <span>{tr('Bắt đầu', 'Start')}</span>
           </button>
 
           <button

@@ -1111,45 +1111,13 @@ export const PolyominoSquarePage: React.FC<PolyominoSquarePageProps> = ({ onBack
         </button>
 
         <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
-          {isVisualGuideButtonVisible('PolyominoSquarePage') && (
-            <button
-              type="button"
-              onClick={() => setIsGuideModalOpen(true)}
-              className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/50 text-teal-200 hover:text-white text-[11px] sm:text-xs font-bold transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-teal-300 shrink-0" />
-              <span>{tr('Hướng dẫn', 'Guide')}</span>
-            </button>
-          )}
-
           <button
             type="button"
             onClick={() => setIsHistoryModalOpen(true)}
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 hover:text-white text-[11px] sm:text-xs font-bold transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
           >
-            <History className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <Trophy className="w-3.5 h-3.5 text-yellow-300 shrink-0" />
             <span>{tr('Kỷ lục', 'Best')}</span>
-          </button>
-
-          <button
-            type="button"
-            disabled={status === 'running'}
-            onClick={() => {
-              if (status === 'completed') {
-                loadLevel(difficulty, levelIdx + 1);
-                accumulatedRef.current = 0;
-                setStatus('running');
-                startTimer();
-              } else if (status === 'idle' || status === 'paused') {
-                setStatus('running');
-                startTimer();
-              }
-              if (isSoundOn) playSpeakerChime('correct');
-            }}
-            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-500 via-purple-600 to-fuchsia-600 hover:from-violet-400 hover:to-fuchsia-500 text-white text-[11px] sm:text-xs font-bold transition-all cursor-pointer active:scale-95 shadow-md shadow-violet-500/25 disabled:opacity-55 disabled:cursor-default whitespace-nowrap shrink-0"
-          >
-            <Play className="w-3 h-3 fill-white text-white shrink-0" />
-            <span>{tr('Bắt đầu', 'Start')}</span>
           </button>
 
           <button

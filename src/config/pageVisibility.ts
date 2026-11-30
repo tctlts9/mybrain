@@ -125,6 +125,11 @@ export const PAGE_VISIBILITY = {
   SchulteTableChallengePage: true,
   SchulteTableDifficultyChallengePage: true,
   CrossMathPage: true,
+  SingleLinePage: true,
+  FlowPage: true,
+  NumberPuzzlePage: true,
+  TangramPage: true,
+  PolyominoSquarePage: true,
 } as const;
 
 export type PageVisibilityKey = keyof typeof PAGE_VISIBILITY;
@@ -266,6 +271,11 @@ const PAGE_META_MAP: Record<
     group: 'difficulty-challenge',
   },
   CrossMathPage: { tab: 'brain-training', group: 'practice' },
+  SingleLinePage: { tab: 'brain-training', group: 'practice' },
+  FlowPage: { tab: 'brain-training', group: 'practice' },
+  NumberPuzzlePage: { tab: 'brain-training', group: 'practice' },
+  TangramPage: { tab: 'brain-training', group: 'practice' },
+  PolyominoSquarePage: { tab: 'brain-training', group: 'practice' },
 };
 
 const isPageGroupVisible = (group: PageGroup): boolean => {

@@ -28,8 +28,18 @@ import {
 } from './SchulteTableChallengePage';
 import { SchulteTableDifficultyChallengePage } from './SchulteTableDifficultyChallengePage';
 import { CrossMathPage } from './CrossMathPage';
+import { SingleLinePage } from './SingleLinePage';
+import { FlowPage } from './FlowPage';
+import { NumberPuzzlePage } from './NumberPuzzlePage';
+import { TangramPage } from './TangramPage';
+import { PolyominoSquarePage } from './PolyominoSquarePage';
 import schulteTableBg from '../../assets/images/Brain Training/SchulteTable.jpg';
 import crossMathBg from '../../assets/images/cross_math_card_1795842646280.jpg';
+import singleLineBg from '../../assets/images/single_line_card_1796003057818.jpg';
+import flowConnectBg from '../../assets/images/flow_connect_card_1796005269891.jpg';
+import numberPuzzleBg from '../../assets/images/number_puzzle_card_1796010253046.jpg';
+import tangramBg from '../../assets/images/tangram_puzzle_card_1796011143531.jpg';
+import polyominoSquareBg from '../../assets/images/polyomino_square_card_1796018226322.jpg';
 
 // Định danh các màn hình con bên trong Tab Brain Training
 type BrainTrainingPage =
@@ -37,7 +47,12 @@ type BrainTrainingPage =
   | 'schulte-table'
   | 'schulte-challenge'
   | 'schulte-difficulty-challenge'
-  | 'cross-math';
+  | 'cross-math'
+  | 'single-line'
+  | 'flow-connect'
+  | 'number-puzzle'
+  | 'tangram'
+  | 'polyomino-square';
 
 interface BrainTrainingTabProps {
   onOpenCardVisibility?: () => void;
@@ -126,12 +141,54 @@ export const BrainTrainingTab: React.FC<BrainTrainingTabProps> = ({
     return <CrossMathPage onBack={() => setCurrentPage('card')} />;
   }
 
+  // --- Luồng 5: Trang Single Line (Vẽ Một Nét) ---
+  if (currentPage === 'single-line' && isPageVisible('SingleLinePage')) {
+    return <SingleLinePage onBack={() => setCurrentPage('card')} />;
+  }
+
+  // --- Luồng 6: Trang Flow (Nối Điểm Màu) ---
+  if (currentPage === 'flow-connect' && isPageVisible('FlowPage')) {
+    return <FlowPage onBack={() => setCurrentPage('card')} />;
+  }
+
+  // --- Luồng 7: Trang Number Puzzle (Xếp Số Trượt) ---
+  if (currentPage === 'number-puzzle' && isPageVisible('NumberPuzzlePage')) {
+    return <NumberPuzzlePage onBack={() => setCurrentPage('card')} />;
+  }
+
+  // --- Luồng 8: Trang Tangram (Xếp Hình 10 Mảnh) ---
+  if (currentPage === 'tangram' && isPageVisible('TangramPage')) {
+    return <TangramPage onBack={() => setCurrentPage('card')} />;
+  }
+
+  // --- Luồng 9: Trang Square Block (Xếp Khối Vuông) ---
+  if (currentPage === 'polyomino-square' && isPageVisible('PolyominoSquarePage')) {
+    return <PolyominoSquarePage onBack={() => setCurrentPage('card')} />;
+  }
+
   // Kiểm tra trạng thái hiển thị của các Card trong Tab Brain Training
   const showSchulteCard =
     isCardVisible('bt:schulte-table') && isPageVisible('SchulteTablePage');
   const showCrossMathCard =
     isCardVisible('bt:cross-math') && isPageVisible('CrossMathPage');
-  const hasAnyVisibleCard = showSchulteCard || showCrossMathCard;
+  const showSingleLineCard =
+    isCardVisible('bt:single-line') && isPageVisible('SingleLinePage');
+  const showFlowCard =
+    isCardVisible('bt:flow-connect') && isPageVisible('FlowPage');
+  const showNumberPuzzleCard =
+    isCardVisible('bt:number-puzzle') && isPageVisible('NumberPuzzlePage');
+  const showTangramCard =
+    isCardVisible('bt:tangram') && isPageVisible('TangramPage');
+  const showPolyominoSquareCard =
+    isCardVisible('bt:polyomino-square') && isPageVisible('PolyominoSquarePage');
+  const hasAnyVisibleCard =
+    showSchulteCard ||
+    showCrossMathCard ||
+    showSingleLineCard ||
+    showFlowCard ||
+    showNumberPuzzleCard ||
+    showTangramCard ||
+    showPolyominoSquareCard;
 
   return (
     <div className="w-full max-w-6xl mx-auto py-2 sm:py-6 animate-in fade-in duration-300 px-2 sm:px-4">
@@ -259,6 +316,271 @@ export const BrainTrainingTab: React.FC<BrainTrainingTabProps> = ({
                   {tr(
                     "GHÉP SỐ VÀO Ô TRỐNG TẠO PHÉP TÍNH ĐÚNG",
                     "PLACE NUMBERS TO SOLVE INTERLOCKING EQUATIONS"
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Card 3: Single Line — Vẽ Một Nét */}
+          {showSingleLineCard && (
+            <div
+              onClick={() => setCurrentPage('single-line')}
+              role="button"
+              tabIndex={0}
+              aria-label={tr(
+                "Single Line - Vẽ Một Nét - Luyện tập ngay",
+                "Single Line - One-Stroke Puzzle - Practice Now"
+              )}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setCurrentPage('single-line');
+                }
+              }}
+              className="group relative rounded-2xl sm:rounded-3xl border border-violet-500/45 hover:border-violet-400 aspect-[16/9] w-full flex flex-col items-end justify-end text-center shadow-2xl transition-all duration-300 hover:shadow-violet-500/25 hover:-translate-y-1 cursor-pointer overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950/60"
+            >
+              <img
+                src={singleLineBg}
+                alt="Single Line Brain Training"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 pointer-events-none opacity-95"
+              />
+
+              {/* Lớp phủ tạo độ tương phản chuẩn cho tiêu đề dưới đáy Card */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-slate-950/15 pointer-events-none" />
+
+              {/* Viền ánh sáng tím đồng điệu */}
+              <div className="absolute inset-0 ring-1 ring-inset ring-violet-400/25 group-hover:ring-violet-400/60 transition-all rounded-2xl sm:rounded-3xl pointer-events-none" />
+
+              {/* Hover CTA */}
+              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-400/95 text-slate-950 shadow-md">
+                  {tr("Luyện tập ngay →")}
+                </span>
+              </div>
+
+              {/* Tiêu đề & mô tả */}
+              <div className="relative z-10 w-full px-4 pb-3 sm:pb-4 pt-6 text-center pointer-events-none">
+                <div className="text-sm sm:text-base font-extrabold tracking-wide text-amber-300 drop-shadow">
+                  SINGLE LINE ({tr("VẼ MỘT NÉT", "ONE-STROKE PUZZLE")})
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-semibold text-slate-200/95 leading-snug mt-0.5">
+                  {tr(
+                    "NỐI TOÀN BỘ HÌNH CHỈ BẰNG MỘT NÉT VẼ LIÊN TỤC",
+                    "DRAW THE ENTIRE FIGURE IN ONE CONTINUOUS STROKE"
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Card 4: Flow — Nối Điểm Màu */}
+          {showFlowCard && (
+            <div
+              onClick={() => setCurrentPage('flow-connect')}
+              role="button"
+              tabIndex={0}
+              aria-label={tr(
+                "Flow - Nối Điểm Màu - Luyện tập ngay",
+                "Flow - Color Pipe Connect - Practice Now"
+              )}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setCurrentPage('flow-connect');
+                }
+              }}
+              className="group relative rounded-2xl sm:rounded-3xl border border-cyan-500/45 hover:border-cyan-400 aspect-[16/9] w-full flex flex-col items-end justify-end text-center shadow-2xl transition-all duration-300 hover:shadow-cyan-500/25 hover:-translate-y-1 cursor-pointer overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950/50"
+            >
+              <img
+                src={flowConnectBg}
+                alt="Flow Color Connect Brain Training"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 pointer-events-none opacity-95"
+              />
+
+              {/* Lớp phủ tạo độ tương phản chuẩn cho tiêu đề dưới đáy Card */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-slate-950/15 pointer-events-none" />
+
+              {/* Viền ánh sáng xanh ngọc đồng điệu */}
+              <div className="absolute inset-0 ring-1 ring-inset ring-cyan-400/25 group-hover:ring-cyan-400/60 transition-all rounded-2xl sm:rounded-3xl pointer-events-none" />
+
+              {/* Hover CTA */}
+              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-400/95 text-slate-950 shadow-md">
+                  {tr("Luyện tập ngay →")}
+                </span>
+              </div>
+
+              {/* Tiêu đề & mô tả */}
+              <div className="relative z-10 w-full px-4 pb-3 sm:pb-4 pt-6 text-center pointer-events-none">
+                <div className="text-sm sm:text-base font-extrabold tracking-wide text-amber-300 drop-shadow">
+                  FLOW ({tr("NỐI ĐIỂM MÀU", "COLOR PIPE CONNECT")})
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-semibold text-slate-200/95 leading-snug mt-0.5">
+                  {tr(
+                    "NỐI CÁC CẶP ĐIỂM CÙNG MÀU LẤP KÍN LƯỚI Ô VUÔNG",
+                    "CONNECT MATCHING DOTS TO FILL EVERY CELL"
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Card 5: Number Puzzle — Xếp Số Trượt */}
+          {showNumberPuzzleCard && (
+            <div
+              onClick={() => setCurrentPage('number-puzzle')}
+              role="button"
+              tabIndex={0}
+              aria-label={tr(
+                "Number Puzzle - Xếp Số Trượt - Luyện tập ngay",
+                "Number Puzzle - Sliding Tiles - Practice Now"
+              )}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setCurrentPage('number-puzzle');
+                }
+              }}
+              className="group relative rounded-2xl sm:rounded-3xl border border-amber-500/45 hover:border-amber-400 aspect-[16/9] w-full flex flex-col items-end justify-end text-center shadow-2xl transition-all duration-300 hover:shadow-amber-500/25 hover:-translate-y-1 cursor-pointer overflow-hidden bg-gradient-to-br from-slate-950 via-amber-950/60 to-orange-950/50"
+            >
+              <img
+                src={numberPuzzleBg}
+                alt="Number Puzzle Brain Training"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 pointer-events-none opacity-95"
+              />
+
+              {/* Lớp phủ tạo độ tương phản chuẩn cho tiêu đề dưới đáy Card */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-slate-950/15 pointer-events-none" />
+
+              {/* Viền ánh sáng hổ phách đồng điệu */}
+              <div className="absolute inset-0 ring-1 ring-inset ring-amber-400/25 group-hover:ring-amber-400/60 transition-all rounded-2xl sm:rounded-3xl pointer-events-none" />
+
+              {/* Hover CTA */}
+              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/95 text-slate-950 shadow-md">
+                  {tr("Luyện tập ngay →")}
+                </span>
+              </div>
+
+              {/* Tiêu đề & mô tả */}
+              <div className="relative z-10 w-full px-4 pb-3 sm:pb-4 pt-6 text-center pointer-events-none">
+                <div className="text-sm sm:text-base font-extrabold tracking-wide text-amber-300 drop-shadow">
+                  NUMBER PUZZLE ({tr("XẾP SỐ TRƯỢT", "SLIDING TILES")})
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-semibold text-slate-200/95 leading-snug mt-0.5">
+                  {tr(
+                    "TRƯỢT CÁC Ô SỐ THEO THỨ TỰ TỪ 3×3 ĐẾN 8×8",
+                    "SLIDE TILES INTO ORDER FROM 3×3 TO 8×8"
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Card 6: Tangram — Xếp Hình 10 Mảnh */}
+          {showTangramCard && (
+            <div
+              onClick={() => setCurrentPage('tangram')}
+              role="button"
+              tabIndex={0}
+              aria-label={tr(
+                "Tangram - Xếp Hình 10 Mảnh - Luyện tập ngay",
+                "Tangram - 10-Piece Silhouette - Practice Now"
+              )}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setCurrentPage('tangram');
+                }
+              }}
+              className="group relative rounded-2xl sm:rounded-3xl border border-blue-500/45 hover:border-blue-400 aspect-[16/9] w-full flex flex-col items-end justify-end text-center shadow-2xl transition-all duration-300 hover:shadow-blue-500/25 hover:-translate-y-1 cursor-pointer overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950/60 to-indigo-950/50"
+            >
+              <img
+                src={tangramBg}
+                alt="Tangram Brain Training"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 pointer-events-none opacity-95"
+              />
+
+              {/* Lớp phủ tạo độ tương phản chuẩn cho tiêu đề dưới đáy Card */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-slate-950/15 pointer-events-none" />
+
+              {/* Viền ánh sáng xanh dương đồng điệu */}
+              <div className="absolute inset-0 ring-1 ring-inset ring-blue-400/25 group-hover:ring-blue-400/60 transition-all rounded-2xl sm:rounded-3xl pointer-events-none" />
+
+              {/* Hover CTA */}
+              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-400/95 text-slate-950 shadow-md">
+                  {tr("Luyện tập ngay →")}
+                </span>
+              </div>
+
+              {/* Tiêu đề & mô tả */}
+              <div className="relative z-10 w-full px-4 pb-3 sm:pb-4 pt-6 text-center pointer-events-none">
+                <div className="text-sm sm:text-base font-extrabold tracking-wide text-amber-300 drop-shadow">
+                  TANGRAM ({tr("XẾP HÌNH 10 MẢNH", "10-PIECE SILHOUETTE")})
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-semibold text-slate-200/95 leading-snug mt-0.5">
+                  {tr(
+                    "GHÉP 10 KHỐI HÌNH HỌC TẠO BÓNG SÁNG TẠO",
+                    "FIT ALL 10 GEOMETRIC TILES INTO THE SILHOUETTE"
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Card 7: Square Block — Xếp Khối Vuông */}
+          {showPolyominoSquareCard && (
+            <div
+              onClick={() => setCurrentPage('polyomino-square')}
+              role="button"
+              tabIndex={0}
+              aria-label={tr(
+                "Square Block - Xếp Khối Vuông - Luyện tập ngay",
+                "Square Block - Zigzag Polyomino - Practice Now"
+              )}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setCurrentPage('polyomino-square');
+                }
+              }}
+              className="group relative rounded-2xl sm:rounded-3xl border border-teal-500/45 hover:border-teal-400 aspect-[16/9] w-full flex flex-col items-end justify-end text-center shadow-2xl transition-all duration-300 hover:shadow-teal-500/25 hover:-translate-y-1 cursor-pointer overflow-hidden bg-gradient-to-br from-slate-950 via-teal-950/60 to-emerald-950/40"
+            >
+              <img
+                src={polyominoSquareBg}
+                alt="Square Block Polyomino Brain Training"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 pointer-events-none opacity-95"
+              />
+
+              {/* Lớp phủ tạo độ tương phản chuẩn cho tiêu đề dưới đáy Card */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-slate-950/15 pointer-events-none" />
+
+              {/* Viền ánh sáng xanh ngọc đồng điệu */}
+              <div className="absolute inset-0 ring-1 ring-inset ring-teal-400/25 group-hover:ring-teal-400/60 transition-all rounded-2xl sm:rounded-3xl pointer-events-none" />
+
+              {/* Hover CTA */}
+              <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-400/95 text-slate-950 shadow-md">
+                  {tr("Luyện tập ngay →")}
+                </span>
+              </div>
+
+              {/* Tiêu đề & mô tả */}
+              <div className="relative z-10 w-full px-4 pb-3 sm:pb-4 pt-6 text-center pointer-events-none">
+                <div className="text-sm sm:text-base font-extrabold tracking-wide text-amber-300 drop-shadow">
+                  SQUARE BLOCK ({tr("XẾP KHỐI VUÔNG", "ZIGZAG POLYOMINO")})
+                </div>
+                <div className="text-[10px] sm:text-[11px] font-semibold text-slate-200/95 leading-snug mt-0.5">
+                  {tr(
+                    "GHÉP KHỐI ZÍC ZẮC CAM LẤP KÍN KHAY VUÔNG",
+                    "PACK INTERLOCKING ZIGZAG BLOCKS INTO THE SQUARE"
                   )}
                 </div>
               </div>

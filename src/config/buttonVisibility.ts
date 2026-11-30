@@ -11,9 +11,6 @@ import { TabType } from '../types/tab';
 // Nút Chuyển đổi ngôn ngữ VI / EN (Header)
 export const SHOW_LANGUAGE_BUTTON: boolean = true;
 
-// Nút Thống kê lượt truy cập (Footer)
-export const SHOW_VISITOR_STATS_BUTTON: boolean = true;
-
 // Công tắc tổng nút Ẩn/Hiện Card (Header) (đặt false sẽ ẩn ở TẤT CẢ các Tab)
 export const SHOW_CARD_VISIBILITY_BUTTON: boolean = false;
 
@@ -149,6 +146,11 @@ export const PAGE_BUTTON_VISIBILITY: {
   SchulteTablePage: PracticePageVisibility;
   SchulteTableChallengePage: ChallengePageVisibility;
   CrossMathPage: { visualGuide: boolean };
+  SingleLinePage: { visualGuide: boolean };
+  FlowPage: { visualGuide: boolean };
+  NumberPuzzlePage: { visualGuide: boolean };
+  TangramPage: { visualGuide: boolean };
+  PolyominoSquarePage: { visualGuide: boolean };
 } = {
   // --- Tab Mental Math: Trang Luyện tập ---
   TwoDigitMultiplicationPage: { visualGuide: true, challenge: true, difficultLevelChallenge: true, autoNext: true },
@@ -215,6 +217,11 @@ export const PAGE_BUTTON_VISIBILITY: {
   SchulteTablePage: { visualGuide: true, challenge: true, difficultLevelChallenge: true },
   SchulteTableChallengePage: { difficultLevelChallenge: true },
   CrossMathPage: { visualGuide: false },
+  SingleLinePage: { visualGuide: true },
+  FlowPage: { visualGuide: true },
+  NumberPuzzlePage: { visualGuide: true },
+  TangramPage: { visualGuide: true },
+  PolyominoSquarePage: { visualGuide: true },
 };
 
 export type VisualGuideButtonPageKey = {

@@ -41,7 +41,12 @@ export type CardVisibilityId =
   | 'loci:memory-palace'
   // Tab: Brain Training
   | 'bt:schulte-table'
-  | 'bt:cross-math';
+  | 'bt:cross-math'
+  | 'bt:single-line'
+  | 'bt:flow-connect'
+  | 'bt:number-puzzle'
+  | 'bt:tangram'
+  | 'bt:polyomino-square';
 
 // 2. CẤU HÌNH CHI TIẾT TỪNG CARD (true = HIỆN | false = ẨN)
 // ----------------------------------------------------------------------------
@@ -73,6 +78,11 @@ export const CARD_VISIBILITY: Record<CardVisibilityId, boolean> = {
   // --- Tab Rèn luyện não bộ ---
   'bt:schulte-table': true,
   'bt:cross-math': true,
+  'bt:single-line': true,
+  'bt:flow-connect': true,
+  'bt:number-puzzle': true,
+  'bt:tangram': true,
+  'bt:polyomino-square': true,
 };
 
 // Giữ alias tương thích với các component đang dùng DEFAULT_CARD_VISIBILITY
@@ -220,6 +230,36 @@ export const ALL_CARDS_META: CardMetadata[] = [
     ...biLabel("Cross Math - Toán Ô Chữ"),
     ...biDesc("Ghép số vào ô trống tạo phép tính đúng"),
   },
+  {
+    id: 'bt:single-line',
+    tab: 'brain-training',
+    ...biLabel("Single Line - Vẽ Một Nét"),
+    ...biDesc("Nối toàn bộ hình bằng một nét vẽ liên tục"),
+  },
+  {
+    id: 'bt:flow-connect',
+    tab: 'brain-training',
+    ...biLabel("Flow - Nối Điểm Màu"),
+    ...biDesc("Nối các cặp điểm cùng màu lấp kín lưới ô vuông"),
+  },
+  {
+    id: 'bt:number-puzzle',
+    tab: 'brain-training',
+    ...biLabel("Number Puzzle - Xếp Số Trượt"),
+    ...biDesc("Trò chơi xếp số trượt kinh điển từ 3×3 đến 8×8"),
+  },
+  {
+    id: 'bt:tangram',
+    tab: 'brain-training',
+    ...biLabel("Tangram - Xếp Hình 10 Mảnh"),
+    ...biDesc("Ghép 10 khối hình học tạo bóng sáng tạo qua 5 cấp độ"),
+  },
+  {
+    id: 'bt:polyomino-square',
+    tab: 'brain-training',
+    ...biLabel("Square Block - Xếp Khối Vuông"),
+    ...biDesc("Ghép các khối zíc-zắc cam lấp kín khay vuông qua 5 cấp độ"),
+  },
 ];
 
 const CARD_TAB_MAP: Record<CardVisibilityId, TabType> = {
@@ -241,6 +281,11 @@ const CARD_TAB_MAP: Record<CardVisibilityId, TabType> = {
   'loci:memory-palace': 'loci-journey',
   'bt:schulte-table': 'brain-training',
   'bt:cross-math': 'brain-training',
+  'bt:single-line': 'brain-training',
+  'bt:flow-connect': 'brain-training',
+  'bt:number-puzzle': 'brain-training',
+  'bt:tangram': 'brain-training',
+  'bt:polyomino-square': 'brain-training',
 };
 
 export const isTabMasterCardVisible = (tab: TabType): boolean => {

@@ -1523,6 +1523,38 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
 
           <button
             type="button"
+            disabled={status === 'running'}
+            onClick={() => {
+              if (status === 'completed') {
+                stopTimer();
+                accumulatedMsRef.current = 0;
+                segmentStartRef.current = null;
+                countedWrongEqsRef.current.clear();
+                setPuzzle(generateCrossMathPuzzle(difficulty));
+                setBoardState({ placements: {}, order: [] });
+                setSelectedTrayTileId(null);
+                setSelectedSlotKey(null);
+                setDragOverSlotKey(null);
+                setDragPayload(null);
+                setElapsedMs(0);
+                setHintsUsed(0);
+                setMistakes(0);
+                setIsNewRecord(false);
+                setStatus('running');
+                startTimerSegment();
+              } else {
+                ensureRunning();
+              }
+              if (isSoundOn) playSpeakerChime('correct');
+            }}
+            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-violet-500 via-purple-600 to-fuchsia-600 hover:from-violet-400 hover:to-fuchsia-500 text-white text-[11px] sm:text-sm font-bold transition-all cursor-pointer active:scale-95 shadow-md shadow-violet-500/25 disabled:opacity-55 disabled:cursor-default whitespace-nowrap shrink-0"
+          >
+            <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-white text-white shrink-0" />
+            <span>{tr('Bắt đầu', 'Start')}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => startNewGame(difficulty)}
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 hover:border-cyan-300 text-cyan-200 hover:text-white text-[11px] sm:text-sm font-bold transition-all cursor-pointer active:scale-95 shadow-xs whitespace-nowrap shrink-0"
           >
@@ -1568,7 +1600,7 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
           </div>
 
           {/* 5 Difficulty Levels Segmented Selector */}
-          <div className="flex flex-wrap items-center gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-700/80 self-start lg:self-auto">
+          <div className="flex flex-nowrap items-center justify-between sm:justify-start gap-0.5 sm:gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-700/80 w-full lg:w-auto overflow-x-auto">
             {CROSS_MATH_DIFFICULTIES.map((lvl) => {
               const active = difficulty === lvl.id;
               return (
@@ -1576,9 +1608,9 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
                   key={lvl.id}
                   type="button"
                   onClick={() => startNewGame(lvl.id)}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer active:scale-95 whitespace-nowrap ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer active:scale-95 whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-emerald-400 text-slate-950 shadow-sm'
+                      ? 'bg-amber-400 text-slate-950 shadow-sm'
                       : 'text-slate-200 hover:text-white hover:bg-slate-800'
                   }`}
                 >
@@ -1615,7 +1647,7 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
             <button
               type="button"
               onClick={handleHint}
-              disabled={status === 'completed' || status === 'paused'}
+              disabled={status === 'idle' || status === 'completed' || status === 'paused'}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 font-semibold transition-all cursor-pointer active:scale-95 disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
             >
               <Lightbulb className="w-3.5 h-3.5 text-amber-300" />
@@ -1627,7 +1659,7 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
             <button
               type="button"
               onClick={recallLastPlacedTile}
-              disabled={placedCount === 0 || status === 'completed' || status === 'paused'}
+              disabled={placedCount === 0 || status === 'idle' || status === 'completed' || status === 'paused'}
               title={tr(
                 'Thu hồi từng số vừa trả lời theo thứ tự ngược lại',
                 'Recall the most recently placed number step by step'
@@ -1682,8 +1714,45 @@ export const CrossMathPage: React.FC<CrossMathPageProps> = ({ onBack }) => {
           </div>
         </div>
 
-        {/* Victory Screen OR Interactive Cross Math Board + Tile Tray */}
-        {status === 'completed' ? (
+        {/* Ready Gate (idle) OR Victory Screen OR Interactive Cross Math Board + Tile Tray */}
+        {status === 'idle' ? (
+          <div className="rounded-3xl bg-slate-950/90 border border-emerald-500/35 p-6 sm:p-10 text-center space-y-5 animate-in fade-in duration-200 max-w-2xl mx-auto">
+            <div className="inline-flex p-4 rounded-3xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+              <PlusSquare className="w-11 h-11" />
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                {tr('Sẵn sàng thử thách?', 'Ready for the Challenge?')}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300">
+                {isVi
+                  ? `Cấp độ: ${diffMeta.labelVi} · ${diffMeta.descVi}`
+                  : `Level: ${diffMeta.labelEn} · ${diffMeta.descEn}`}
+              </p>
+              <p className="text-xs text-slate-400">
+                {tr(
+                  'Bấm Bắt đầu để hiện đề bài và bắt đầu bấm giờ.',
+                  'Press Start to reveal the puzzle and start the clock.'
+                )}
+              </p>
+            </div>
+
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  ensureRunning();
+                  if (isSoundOn) playSpeakerChime('correct');
+                }}
+                className="mx-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-violet-500 via-purple-600 to-fuchsia-600 hover:from-violet-400 hover:to-fuchsia-500 text-white font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-violet-500/30 active:scale-95 transition-all cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-white text-white shrink-0" />
+                <span>{tr('Bắt đầu', 'Start')}</span>
+              </button>
+            </div>
+          </div>
+        ) : status === 'completed' ? (
           <div className="rounded-3xl bg-slate-950/90 border border-emerald-500/45 p-6 sm:p-10 text-center space-y-5 animate-in zoom-in-95 duration-200 max-w-2xl mx-auto">
             <div className="inline-flex p-4 rounded-3xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400">
               <Trophy className="w-12 h-12" />

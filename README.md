@@ -1,92 +1,89 @@
 # MY BRAIN ACADEMY
 
-Ứng dụng Học viện Não bộ đa nền tảng (**Web App máy tính & Mobile App PWA di động**) chuyên sâu rèn luyện phản xạ tính toán và tư duy số học Super Brain (**Tính Nhẩm / Mental Math**).
+Ứng dụng web học tập & rèn luyện trí não (Mental Math & Brain Training) xây dựng bằng **React + TypeScript + Vite + Tailwind CSS**, hỗ trợ PWA (cài đặt lên màn hình chính & dùng offline), sẵn sàng triển khai trên **Linux (Ubuntu / Nginx)** hoặc **GitHub Pages**.
 
 ---
 
-## 🚀 Công Nghệ Sử Dụng (Tech Stack)
+## Yêu Cầu Hệ Thống
 
-- **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Bundler & Build Tool**: [Vite 8](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **PWA (Progressive Web App)**: `vite-plugin-pwa` với Service Worker tự động cập nhật, hỗ trợ hoạt động ngoại tuyến (Offline) và cài đặt trực tiếp lên iOS / Android / Desktop
-- **Icons**: `lucide-react`
-- **Deploy Target**: [GitHub Pages (`github.io`)](https://pages.github.com/) & [Vercel](https://vercel.com/)
+- **Node.js**: `>= 20.0.0` (khai báo trong `package.json` mục `"engines"`)
+- **npm**: `>= 10.0.0`
 
 ---
 
-## 📱 Cấu Trúc 2 Tab
+## Cài Đặt & Chạy Thử
 
-1. **Tab Mental Math**: Không gian huấn luyện phản xạ tính nhẩm và tư duy não bộ Super Brain.
-2. **Tab Loci Memory**: Không gian rèn luyện phương pháp ghi nhớ không gian Method of Loci / Cung điện ký ức (nội dung sẽ thiết kế và bổ sung sau).
-
----
-
-## 🛠️ Hướng Dẫn Cài Đặt & Chạy Môi Trường Cục Bộ (Local)
-
-### 1. Cài đặt các gói phụ thuộc
 ```bash
+# 1. Cài đặt dependencies
 npm install
-```
 
-### 2. Chạy môi trường phát triển (Dev Server)
-```bash
+# 2. (Tùy chọn) Tạo tệp biến môi trường cục bộ từ mẫu
+cp .env.example .env.local
+
+# 3. Chạy máy chủ phát triển (mặc định cổng 3000)
 npm run dev
-```
-Mở trình duyệt tại: `http://localhost:3000`
 
-### 3. Kiểm tra mã nguồn (Type Check / Lint)
-```bash
-npm run lint
-```
-
-### 4. Build phiên bản phát hành (Production Build)
-```bash
+# 4. Kiểm tra TypeScript & đóng gói bản production (thư mục dist/)
 npm run build
+
+# 5. Xem trước bản build production
+npm run preview
 ```
-Thư mục xuất bản: `/dist`
 
 ---
 
-## 🌐 HƯỚNG DẪN DEPLOY LÊN GITHUB PAGES (`github.io`)
+## Cấu Hình Ứng Dụng
 
-Dự án đã được cấu hình sẵn:
-- **`base: './'`** trong `vite.config.ts`: Chạy tốt trên cả root domain lẫn subfolder `https://<username>.github.io/<repo-name>/`.
-- **`public/404.html`**: Tự động chuyển hướng và giữ nguyên URL khi refresh trang trên GitHub Pages.
-- **Workflow tự động**: `.github/workflows/deploy.yml` tự động build và deploy mỗi khi push code lên GitHub.
+Toàn bộ cấu hình mặc định của ứng dụng (tên ứng dụng, đường dẫn gốc `import.meta.env.BASE_URL`, email liên hệ mặc định, cấu hình đọc giọng nói) được tập trung tại **`src/config/app-config.ts`**. Ứng dụng không sử dụng biến `VITE_*` tùy tiện và tuyệt đối không lưu secret/private key trong mã nguồn client.
 
-### Các bước kích hoạt GitHub Pages:
-1. Đẩy mã nguồn lên repository GitHub của bạn:
+---
+
+## Cấu Trúc Mã Nguồn Chuẩn (Linux `kebab-case`)
+
+```text
+├── public/                 # Tài nguyên tĩnh (icon PWA 192x192, 512x512, audio, 404.html)
+├── src/
+│   ├── assets/             # Hình ảnh & PDF được Vite đóng gói
+│   ├── components/         # Component giao diện (brain-training/, mental-math/, common/, ...)
+│   ├── config/             # app-config.ts, page-visibility.ts, card-visibility.ts, button-visibility.ts
+│   ├── context/            # translations.tsx (đa ngôn ngữ VI/EN)
+│   ├── hooks/              # use-pwa-install.ts
+│   ├── types/              # Kiểu dữ liệu TypeScript
+│   ├── utils/              # Hàm tiện ích âm thanh, giọng nói, tải PDF
+│   ├── app.tsx             # Thành phần gốc của ứng dụng
+│   ├── index.css           # Tailwind CSS v4 entry
+│   └── main.tsx            # Entry point (ErrorBoundary + đăng ký PWA Service Worker)
+├── index.html              # HTML gốc & thẻ meta PWA/mobile/iOS
+├── package.json            # Scripts, dependencies thuần JS/TS và engines
+├── tsconfig.json           # TypeScript strict + noUnusedLocals/Parameters
+└── vite.config.ts          # Cấu hình Vite & vite-plugin-pwa
+```
+
+---
+
+## Triển Khai Trên Ubuntu / Nginx (SPA)
+
+1. Build ứng dụng:
    ```bash
-   git init
-   git add .
-   git commit -m "Deploy MY BRAIN ACADEMY"
-   git branch -M main
-   git remote add origin https://github.com/<tai-khoan-cua-ban>/<ten-repo>.git
-   git push -u origin main
+   npm ci
+   npm run build
    ```
-2. Mở repository trên GitHub $\rightarrow$ Vào mục **Settings** $\rightarrow$ Chọn mục **Pages** (ở menu bên trái).
-3. Tại phần **Build and deployment** $\rightarrow$ **Source**:
-   - Chọn **`GitHub Actions`** (Khuyên dùng - Quy trình CI/CD sẽ tự động chạy thông qua tệp `.github/workflows/deploy.yml`).
-4. Chờ khoảng 1 - 2 phút, GitHub Actions sẽ hoàn tất và hiển thị đường link trang web của bạn:
-   `https://<tai-khoan-cua-ban>.github.io/<ten-repo>/`
+2. Sao chép thư mục `dist/` lên máy chủ (ví dụ `/var/www/my-brain-academy`).
+3. Cấu hình Nginx hỗ trợ điều hướng SPA bằng `try_files`:
+   ```nginx
+   server {
+       listen 80;
+       server_name example.com;
+       root /var/www/my-brain-academy;
+       index index.html;
 
----
+       location / {
+           try_files $uri $uri/ /index.html;
+       }
 
-## ⚡ Hướng Dẫn Deploy Lên Vercel
-
-Dự án đã cấu hình sẵn tệp `vercel.json` và `.npmrc` chuẩn:
-1. Đăng nhập vào [Vercel](https://vercel.com/) $\rightarrow$ Chọn **Add New Project** $\rightarrow$ Chọn **Import Git Repository**.
-2. Chọn repository GitHub vừa tạo:
-   - **Framework Preset**: `Vite`
-   - **Root Directory**: `./`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-3. Nhấn **Deploy**. Vercel sẽ tự động build và cấp tên miền `https://<ten-du-an>.vercel.app`.
-
----
-
-## 📲 Cài Đặt Ứng Dụng PWA (Mobile App)
-
-- **Trên iPhone / iPad (iOS Safari)**: Nhấn biểu tượng **Chia sẻ (Share)** $\rightarrow$ chọn **Thêm vào MH chính (Add to Home Screen)**.
-- **Trên Android / Chrome / Windows / Mac**: Nhấn nút **Cài Đặt App** trực tiếp trên thanh điều hướng hoặc menu trình duyệt.
+       location ~* \.(?:js|css|png|jpg|jpeg|svg|woff2|mp3)$ {
+           expires 1y;
+           add_header Cache-Control "public, immutable";
+       }
+   }
+   ```
